@@ -1,0 +1,79 @@
+# ==============================================================================
+# iamb — example config for keyboard shortcuts
+#
+# Copy the [macros.*] and [aliases] blocks you want into:
+#
+#     ~/.config/iamb/config.toml
+#
+# Macros remap KEYS -> KEYS. Aliases rename :commands.
+# Restart iamb after editing; config is not hot-reloaded.
+# ==============================================================================
+
+[profiles.default]
+user_id = "@user:matrix.org"
+
+[settings]
+ignorecase = true
+
+# ------------------------------------------------------------------------------
+# Insert mode: leave Insert mode by typing "jj" (classic Vim habit).
+# ------------------------------------------------------------------------------
+[macros.insert]
+"jj" = "<Esc>"
+
+# ------------------------------------------------------------------------------
+# Normal mode: prefix-style shortcuts (type the two keys in order).
+#
+# IMPORTANT: the leader key must be UNBOUND in Normal mode. <Space> (cursor
+# move) and "," (repeat t/f) are already single-key bindings, so they fire
+# immediately and never wait for a second key. "m" is unbound, so it works.
+# ------------------------------------------------------------------------------
+[macros.normal]
+# m then r -> open the room list (types ":rooms<Enter>" into the command bar)
+"mr" = ":rooms<Enter>"
+
+# m then c -> open combined chats list
+"mc" = ":chats<Enter>"
+
+# m then d -> open DMs
+"md" = ":dms<Enter>"
+
+# m then u -> open unread rooms
+"mu" = ":unreads<Enter>"
+
+# m then w -> new vertical split
+"mw" = "<C-W>v"
+
+# m then h -> focus split to the left
+"mh" = "<C-W>h"
+
+# m then l -> focus split to the right
+"ml" = "<C-W>l"
+
+# ------------------------------------------------------------------------------
+# Normal and Visual mode: toggle between the message bar and room history.
+# (iamb's built-in binding for this is <C-W>m / <C-W><C-M>.)
+# ------------------------------------------------------------------------------
+[macros."normal|visual"]
+"V" = "<C-W>m"
+
+# ------------------------------------------------------------------------------
+# Command aliases: short names for frequent :commands.
+# ------------------------------------------------------------------------------
+[aliases]
+"c"  = "chats"
+"d"  = "dms"
+"r"  = "rooms"
+"u"  = "unreads"
+"e"  = "edit"
+"o"  = "open"
+"ca" = "cancel"
+"re" = "redact"
+
+# ------------------------------------------------------------------------------
+# Advanced: split macros across files so your main config stays tidy.
+# Put this line in config.toml, then drop extra *.toml files (each with their
+# own [macros.*] / [aliases]) into ~/.config/iamb/config.d/:
+#
+#     include = ["config.d"]
+# ------------------------------------------------------------------------------
